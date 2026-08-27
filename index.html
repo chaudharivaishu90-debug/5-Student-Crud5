@@ -5,46 +5,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css" integrity="sha512-SzlrxWUlpfuzQ+pcUCosxcglQRNAq/DZjVsC0lE40xsADsfeQoEypE+enwcOiGjk/bSuGGKHEyjSoQ1zVisanQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <title>User Management CRUD</title>
+    <title>Employee Crud6</title>
 </head>
 <body>
     <div class="container mt-5">
         <div class="row">
-            <!-- Form Section -->
+            
             <div class="col-md-5">
                 <div class="card">
-                    <div class="card-header bg-info text-white">
-                        <h4 class="m-0">Student Result</h4>
+                    <div class="card-header text-white"style="background-color: palevioletred;>
+                        <h4 class="m-0">Employee Details</h4>
                     </div>
                     <div class="card-body">
-                        <form id="form">
+                        <form id="form"style="font-style:italic;">
                             <div class="form-group">
-                                <label for="NameId">Name</label>
-                                <input type="text" class="form-control" id="NameId" placeholder="Enter name">
+                                <label for="Name">Employee Name</label>
+                                <input type="text" class="form-control" id="Name" >
                             </div>
 
                             <div class="form-group">
-                                <label for="Subject">Subject</label>
-                                <input type="text" class="form-control" id="Subject" placeholder="Eng/Math">
+                                <label for="Department">Department</label>
+                                <input type="text" class="form-control" id="Department" >
                             </div>
 
                             <div class="form-group">
-                               <label for="Marks">Marks</label>
-                                <input type="number" class="form-control" id="Marks" placeholder="80">
+                               <label for="Designation">Designation</label>
+                                <input type="text" class="form-control" id="Designation">
                             </div>
 
                             <div class="form-group">
-                               <label for="Attendance">Attendance</label>
-                                <input type="text" class="form-control" id="Attendance" placeholder="present/absent">
+                               <label for="Salary">Salary</label>
+                                <input type="number" class="form-control" id="Salary">
                             </div>
 
-                            <div class="form-group">
-                               <label for="Grade">Grade</label>
-                                <input type="text" class="form-control" id="Grade" placeholder="A+">
-                            </div>
                             
-                            <button type="submit" class="btn btn-primary btn-block" id="submit">Submit</button>
-                            <button type="button" class="btn btn-success btn-block d-none" id="update">Update</button>
+                            <button type="submit" class="btn btn-success btn-block" id="submitid">SUBMIT LIST</button>
+                            <button type="button" class="btn btn-success btn-block d-none" id="updateid">UPDATE LIST</button>
                         </form>
                     </div>
                 </div>
@@ -54,26 +50,25 @@
             <div class="col-md-7">
                 <div class="card">
                     <div class="card-body p-0">
-                        <table class="table table-bordered m-0">
-                            <thead class="text-center bg-info text-white">
+                        <table class="table table-bordered m-0"style="font-style:italic">
+                            <thead class="text-center text-white" style="background-color: palevioletred;">
                                 <tr>
                                     <th>SrNo</th>
-                                    <th>Name</th>
-                                    <th>Subject</th>
-                                    <th>Marks</th>
-                                    <th>Attendance</th>
-                                    <th>Grade</th>
+                                    <th>Employee</th>
+                                    <th>Department</th>
+                                    <th>Designation</th>
+                                    <th>Salary</th>
                                     <th>Actions</th>
                                 </tr>
                             </thead>
-                            <tbody id="studentdata" class="text-center">
+                            <tbody id="Empdata" class="text-center">
                                 <!-- <tr>
                                     <td>1</td>
-                                    <td>vaishali</td>
-                                    <td>Marathi</td>
-                                    <td>85</td>
-                                    <td>Present</td>
-                                    <td>A</td>
+                                    <td>Gaurav</td>
+                                    <td>Finance</td>
+                                    <td>Account Manager</td>
+                                    <td>60000</td>
+                            
                                     <td class="d-flex justify-content-around align-items-center">
                                         <i class="fa-solid fa-2x fa-pen-to-square text-primary role-button" style="cursor: pointer;"></i>
                                         <i class="fa-regular fa-2x  fa-trash-can text-danger role-button" style="cursor: pointer;"></i>

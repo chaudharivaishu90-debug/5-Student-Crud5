@@ -1,165 +1,166 @@
 var cl=console.log;
-
-const studentdata=document.getElementById("studentdata");
 const form=document.getElementById("form");
-const NameId=document.getElementById("NameId");
-const Subject=document.getElementById("Subject");
-const Marks=document.getElementById("Marks");
-const Attendance=document.getElementById("Attendance");
-const Grade=document.getElementById("Grade");
-const submit=document.getElementById("submit");
-const update=document.getElementById("update");
+const Empdata=document.getElementById("Empdata");
+const Name=document.getElementById("Name");
+const Department=document.getElementById("Department");
+const Designation=document.getElementById("Designation");
+const Salary=document.getElementById("Salary");
+const submitid=document.getElementById("submitid");
+const updateid=document.getElementById("updateid");
 
 
 
-
-
-
-var stdarray=[{id:"1",name:"vaishali",subject:"marathi",Marks:"85", grade:"A",attendance:"Present"},
-	{id:"2",name:"Shraddha",subject:"math",Marks:"80", grade:"B",attendance:"Present"},
-		{id:"3",name:"Rakhi",subject:"Eng",Marks:"70", grade:"B",attendance:"Present"},
+let Emparry= [{id:"100",name:"Gaurav",Department:"finance",Designation:"Account Manager",salary:"60000"},
+	{id:"101",name:"Giridhar",Department:"IT",Designation:"Frontend Devloper",salary:"70000"}
 
 ];
 
-
-
-function createTR(ele) {
+function show(params) {
 	result=``;
-	ele.forEach((ele,i)=> {
-		result+=` <tr id="${ele.id}">
+	params.forEach((element,i)=> {
+		result+=`<tr id="${element.id}">
                                     <td>${i+1}</td>
-                                    <td>${ele.name}</td>
-                                    <td>${ele.subject}</td>
-                                    <td>${ele.Marks}</td>
-                                    <td>${ele.attendance}</td>
-                                    <td>${ele.grade}</td>
+                                    <td>${element.name}</td>
+                                    <td>${element.Department}</td>
+                                    <td>${element.Designation}</td>
+                                    <td>${element.salary}</td>
+                            
                                     <td class="d-flex justify-content-around align-items-center">
-                                        <i onclick="OnEditTr(this)" class="fa-solid fa-2x  fa-pen-to-square text-primary role-button" style="cursor: pointer;"></i>
-                                        <i onclick="Onremove(this)" class="fa-regular fa-2x  fa-trash-can text-danger role-button" style="cursor: pointer;"></i>
+                                        <i onclick="onedthandler(this)" class="fa-solid fa-2x fa-pen-to-square text-primary role-button" style="cursor: pointer;"></i>
+                                        <i onclick="onDelete(this)" class="fa-regular fa-2x  fa-trash-can text-danger role-button" style="cursor: pointer;"></i>
                                     </td>
                                 </tr>
 		`
-		studentdata.innerHTML=result;
+		Empdata.innerHTML=result;
+		
 	});
 	
 }
-createTR(stdarray)
+show(Emparry);
 
-//create
-function CreateData(obj){
+
+//craete
+function createTRR(ee){
 	let tr=document.createElement("tr");
-	tr.id=obj.id;
-	tr.innerHTML=`<tr>
-                                    <td>${stdarray.length}</td>
-                                    <td>${obj.name}</td>
-                                    <td>${obj.subject}</td>
-                                    <td>${obj.Marks}</td>
-                                    <td>${obj.attendance}</td>
-                                    <td>${obj.grade}</td>
+	tr.id=ee.id
+	tr.innerHTML=`<td>${Emparry.length}</td>
+                                    <td>${ee.name}</td>
+                                    <td>${ee.Department}</td>
+                                    <td>${ee.Designation}</td>
+                                    <td>${ee.salary}</td>
+                            
                                     <td class="d-flex justify-content-around align-items-center">
-                                        <i onclick="OnEditTr(this)" class="fa-solid fa-2x  fa-pen-to-square text-primary role-button" style="cursor: pointer;"></i>
-                                        <i onclick="Onremove(this)"class="fa-regular fa-2x  fa-trash-can text-danger role-button" style="cursor: pointer;"></i>
+                                        <i onclick="onedthandler(this)"class="fa-solid fa-2x fa-pen-to-square text-primary role-button" style="cursor: pointer;"></i>
+                                        <i onclick="onDelete(this)"class="fa-regular fa-2x  fa-trash-can text-danger role-button" style="cursor: pointer;"></i>
                                     </td>
-                                </tr>`;
-								
-								studentdata.append(tr);
-				Swal.fire({
-			title:" data Added",
-			timer:2000,
-			icon:"success"
-		});
-
-
-}
-
-
-
-//Edit
-function OnEditTr(eve){
-	let EditID= eve.closest("tr").id;
-	let EDobj=stdarray.find(k=>k.id===EditID);
-	NameId.value=EDobj.name
-	Subject.value=EDobj.subject
-	Marks.value=EDobj.Marks
-	Grade.value=EDobj.grade
-	Attendance.value=EDobj.attendance
-	submit.classList.add("d-none");
-	update.classList.remove("d-none");
-	update.setAttribute("data-Id",EditID);
-}
-
-
-
-//update
-function uphandler(ell){
-	let updateId=ell.target.getAttribute("data-Id");
-	let index= stdarray.findIndex(t=>t.id===updateId);
-	stdarray[index]={
-		id:updateId,
-		name:NameId.value,
-		subject:Subject.value,
-		Marks:Marks.value,
-		grade:Grade.value,
-		attendance:Attendance.value
-
-	}
-	let td=document.getElementById(updateId).children;
-	td[1].innerHTML=NameId.value,
-	td[2].innerHTML=Subject.value,
-	td[3].innerHTML=Marks.value,
-	td[4].innerHTML=Grade.value,
-	td[5].innerHTML=Attendance.value
-	submit.classList.remove("d-none");
-update.classList.add("d-none");
-form.reset();
-Swal.fire({
-			title:" data updated",
-			timer:2000,
-			icon:"success"
-		});
+	`
+	Empdata.append(tr);
+	Swal.fire({
+    title:"info Created successfully",
+    text:"update done",
+    icon:"success",
+    timer:2000,
+  });
 
 }
 
-//Delete
-function Onremove(e){
-	let confirmit=confirm("Are u sure to delete")
-	if(confirmit){
 
-		let RemoveId=e.closest("tr").id;
-	let index=stdarray.findIndex(t=>t.id===RemoveId);
-	stdarray.splice(index,1);
-	e.closest("tr").remove();
-	let td=[...document.querySelectorAll("#studentdata tr td:first-child")];
-		td.forEach((eve,i)=>{
-			eve.innerHTML=i+1;
 
-		});
-		Swal.fire({
-			title:" data Remove",
-			timer:2000,
-			icon:"success"
-		});
+//edit
+function onedthandler(ev){
 
-	}
+	let editId=ev.closest("tr").id;
+	let edobj=Emparry.find(t=>t.id===editId);
+	Name.value=edobj.name;
+	Department.value=edobj.Department;
+	Designation.value=edobj.Designation;
+	Salary.value=edobj.salary;
+	submitid.classList.add("d-none");
+	updateid.classList.remove("d-none");
+	updateid.setAttribute("data-Id",editId);
 	
 }
+//update
+function uphandler(e){
+	let updateID=e.target.getAttribute("data-Id");
+	let index=Emparry.findIndex(e=>e.id===updateID);
+	Emparry[index]={
+		id:updateID,
+		name:Name.value,
+		Department:Department.value,
+		Designation:Designation.value,
+		salary:Salary.value
 
 
-
-function Onclick(ee){
-	ee.preventDefault();
-	let obj={
-		id:crypto.randomUUID(),
-		name:NameId.value,
-		subject:Subject.value,
-		Marks:Marks.value,
-		grade:Grade.value,
-		attendance:Attendance.value
 	}
-	stdarray.push(obj);
-	CreateData(obj);
+	let td=[...document.getElementById(updateID).children]
+	td[1].innerHTML=Name.value,
+	td[2].innerHTML=Department.value,
+	td[3].innerHTML=Designation.value,
+	td[4].innerHTML=Salary.value
+
+	submitid.classList.remove("d-none");
+	updateid.classList.add("d-none");
 	form.reset();
+	
+Swal.fire({
+    title:"info updated  successfully",
+    text:"update done",
+    icon:"success",
+    timer:2000,
+  });
+
+
+
 }
 
-form.addEventListener("submit",Onclick);
-update.addEventListener("click",uphandler);
+
+
+
+
+//delete
+function onDelete(del){
+	let RemoveId= del.closest("tr").id;
+	let getconfirm=confirm("are u sure to delete");
+	if(getconfirm){
+let index= Emparry.findIndex(t=>t.id===RemoveId);
+	Emparry.slice(index,1);
+	del.closest("tr").remove();
+	let td= [...document.querySelectorAll("#Empdata tr td:first-child" )];
+	td.forEach((element,i)=> {
+		element.innerHTML=i+1;
+		
+	});
+	}
+	Swal.fire({
+					title:"Deleted successfully",
+					timer:2000,
+					icon:"success"
+				})
+}
+
+
+
+
+
+
+function onclickHandler(ele){
+	ele.preventDefault();
+	let obj={
+		id:crypto.randomUUID(),
+		name:Name.value,
+		Department:Department.value,
+		Designation:Designation.value,
+		salary:Salary.value
+
+	}
+	Emparry.push(obj);
+	createTRR(obj);
+	form.reset();
+
+}
+
+
+form.addEventListener("submit",onclickHandler);
+updateid.addEventListener("click",uphandler);
+
